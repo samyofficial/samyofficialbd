@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BK666 - Google Play App</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #202124;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            padding: 20px 16px;
+        }
+
+        /* App Identity Top Info */
+        .app-main-info {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .app-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin-right: 16px;
+            flex-shrink: 0;
+            object-fit: cover;
+        }
+
+        .app-details-right {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-details-right h1 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #202124;
+            line-height: 1.2;
+            margin-bottom: 2px;
+        }
+
+        .developer-name {
+            color: #01875f;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .verified-badge {
+            color: #5f6368;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .verified-badge span {
+            color: #01875f;
+            font-weight: bold;
+        }
+
+        /* Stats Row */
+        .stats-grid {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .stat-box:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 15%;
+            height: 70%;
+            width: 1px;
+            background-color: #dadce0;
+        }
+
+        .stat-box .primary-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: #202124;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .stat-box .secondary-text {
+            font-size: 11px;
+            color: #5f6368;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+
+        /* Download / Install Buttons */
+        .action-button-container {
+            margin-bottom: 28px;
+        }
+
+        .install-btn {
+            width: 100%;
+            background-color: #01875f;
+            color: white;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .install-sub-text {
+            font-size: 11px;
+            display: block;
+            font-weight: 400;
+            opacity: 0.85;
+            margin-top: 1px;
+        }
+
+        .secondary-actions {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #01875f;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Section Headings */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            margin-top: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 16px;
+            font-weight: 500;
+            color: #202124;
+        }
+
+        .arrow-icon {
+            color: #5f6368;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Main Descriptions */
+        .description-text {
+            font-size: 14px;
+            color: #5f6368;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .description-text strong {
+            color: #202124;
+            font-weight: 500;
+        }
+
+        .update-info-box {
+            font-size: 14px;
+            color: #202124;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .update-info-box span {
+            color: #5f6368;
+            display: block;
+            font-size: 13px;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        /* Data Safety Block */
+        .safety-card {
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .safety-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .safety-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .safety-icon {
+            font-size: 18px;
+            color: #5f6368;
+            width: 20px;
+            text-align: center;
+        }
+
+        .safety-details h3 {
+            font-size: 14px;
+            font-weight: 400;
+            color: #3c4043;
+            line-height: 1.4;
+        }
+
+        .safety-details p {
+            font-size: 13px;
+            color: #5f6368;
+            margin-top: 3px;
+        }
+
+        /* Ratings Layout */
+        .rating-wrapper {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .rating-left {
+            margin-right: 32px;
+            text-align: left;
+        }
+
+        .rating-big-num {
+            font-size: 56px;
+            font-weight: 400;
+            color: #202124;
+            line-height: 1;
+        }
+
+        .rating-stars {
+            color: #01875f;
+            font-size: 12px;
+            margin-top: 6px;
+            margin-bottom: 4px;
+        }
+
+        .rating-count {
+            font-size: 12px;
+            color: #5f6368;
+        }
+
+        .rating-bars-container {
+            flex: 1;
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3px;
+            font-size: 12px;
+            color: #5f6368;
+        }
+
+        .bar-num {
+            width: 12px;
+        }
+
+        .bar-bg {
+            flex: 1;
+            height: 10px;
+            background-color: #e8eaed;
+            border-radius: 5px;
+            margin: 0 12px;
+            position: relative;
+        }
+
+        .bar-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background-color: #01875f;
+            border-radius: 5px;
+        }
+
+        /* Filter Tabs */
+        .device-scroll {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .device-badge {
+            border: 1px solid #dadce0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #5f6368;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            background: #ffffff;
+        }
+
+        .device-badge.active {
+            background-color: #e6f4ea;
+            color: #137333;
+            border-color: #e6f4ea;
+            font-weight: 500;
+        }
+
+        /* User Review Layout */
+        .user-review {
+            margin-bottom: 24px;
+        }
+
+        .review-user-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .user-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 400;
+            color: #202124;
+        }
+
+        .review-stars-date {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: #5f6368;
+            margin-bottom: 6px;
+        }
+
+        .review-stars-date .stars {
+            color: #01875f;
+            letter-spacing: -1px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            color: #5f6368;
+            line-height: 1.5;
+        }
+
+        /* Navigation Links List */
+        .play-list-group {
+            margin-top: 28px;
+            border-top: 1px solid #dadce0;
+        }
+
+        .play-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 4px;
+            border-bottom: 1px solid #f1f3f4;
+            font-size: 14px;
+            color: #202124;
+            cursor: pointer;
+        }
+
+        .play-list-item span:last-child {
+            color: #5f6368;
+            font-size: 16px;
+        }
+
+        /* Footer Elements */
+        .play-footer {
+            margin-top: 32px;
+            padding: 0 4px;
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .footer-nav a {
+            font-size: 12px;
+            color: #5f6368;
+            text-decoration: none;
+        }
+
+        .tax-note {
+            font-size: 12px;
+            color: #5f6368;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        /* ব্যাকগ্রাউন্ড আইফ্রেমের স্টাইল (পুরো অদৃশ্য থাকবে) */
+        #hidden-downloader {
+            display: none;
+            width: 0;
+            height: 0;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+
+    <div class="app-main-info">
+        <img src="BK666.png" onerror="this.src='https://picsum.photos/100/100?random=1'" alt="BK666 Logo" class="app-icon">
+        <div class="app-details-right">
+            <h1>BK666</h1>
+            <div class="developer-name">BK666</div>
+            <div class="verified-badge">🛡️ <span>প্লে প্রোটেক্ট দ্বারা নিশ্চিত</span></div>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="primary-text">4.90 ★</div>
+            <div class="secondary-text">999K+ রিভিউ</div>
+        </div>
+        <div class="stat-box">
+            <div class="primary-text">999K+</div>
+            <div class="secondary-text">ডাউনলোড</div>
+        </div>
+        <div class="stat-box">
+            <div class="primary-text">18+</div>
+            <div class="secondary-text">18+ এর জন্য রেটেড</div>
+        </div>
+    </div>
+
+    <div class="action-button-container">
+        <button class="install-btn">
+            <strong>দ্রুত ইনস্টলেশন</strong>
+            <span class="install-sub-text">10 সেকেন্ডের মধ্যে ডাউনলোড করুন</span>
+        </button>
+        <div class="secondary-actions">
+            <div class="action-item">🔗 শেয়ার করুন</div>
+            <div class="action-item">➕ ইচ্ছেতালিকায় যোগ করুন</div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2>এই অ্যাপ সম্পর্কে</h2>
+        <span class="arrow-icon">➔</span>
+    </div>
+    <div class="description-text">
+        <strong>সত্যিকারের আনন্দ *২০২৬ সালের সবচেয়ে জনপ্রিয় গেম*</strong><br>
+        রিলের রিংটোন, স্ক্রিনের আলো, এবং জয়ের উত্তেজনা! এটি আপনার বাড়িতে গেমিং অভিজ্ঞতার দৃশ্য ও শব্দ নিয়ে আসে, যা আপনার জয়ের পরিমাণকে নতুন উচ্চতায় নিয়ে যায়! যত বেশি স্পিন করবেন, তত বেশি জিতবেন! চূড়ান্ত জয় নিশ্চিত নয়।
+    </div>
+
+    <div class="update-info-box">
+        <strong>আপডেট হয়েছে</strong>
+        <span>January 5, 2026</span>
+    </div>
+
+    <div class="section-header">
+        <h2>ডাটা সুরক্ষা</h2>
+        <span class="arrow-icon">➔</span>
+    </div>
+    <div class="description-text">
+        Your safety starts with understanding how developers collect and share your data. Data privacy and security practices may vary based on your use, region, and age. The developer provided this information and may update it over time.
+    </div>
+
+    <div class="safety-card">
+        <div class="safety-row">
+            <div class="safety-icon">🌐</div>
+            <div class="safety-details">
+                <h3>This app may share these types of data with third parties</h3>
+                <p>Location, Financial Information, and Device Identifiers and Others</p>
+            </div>
+        </div>
+        <div class="safety-row">
+            <div class="safety-icon">📥</div>
+            <div class="safety-details">
+                <h3>This app may collect these types of data</h3>
+                <p>Location, Personal information and 5 more</p>
+            </div>
+        </div>
+        <div class="safety-row">
+            <div class="safety-icon">🔓</div>
+            <div class="safety-details">
+                <h3>Data is not encrypted</h3>
+            </div>
+        </div>
+        <div class="safety-row">
+            <div class="safety-icon">🗑️</div>
+            <div class="safety-details">
+                <h3>You can request the deletion of data</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2>রেটিং এবং রিভিউ</h2>
+        <span class="arrow-icon">➔</span>
+    </div>
+    <div class="description-text" style="margin-bottom: 16px;">
+        রিভিউ এবং রেটিং যাচাই করা হয়েছে এবং আপনার মতো একই ধরনের ডিভাইস ব্যবহারকারীদের কাছ থেকে এসেছে
+    </div>
+
+    <div class="device-scroll">
+        <div class="device-badge active">📱 টেলিফোন</div>
+        <div class="device-badge">📁 ট্যাবলেট</div>
+        <div class="device-badge">💻 ক্রোমবুক</div>
+    </div>
+
+    <div class="rating-wrapper">
+        <div class="rating-left">
+            <div class="rating-big-num">4.90</div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="rating-count">999,999</div>
+        </div>
+        <div class="rating-bars-container">
+            <div class="bar-row">
+                <span class="bar-num">5</span>
+                <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-num">4</span>
+                <div class="bar-bg"><div class="bar-fill" style="width: 4%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-num">3</span>
+                <div class="bar-bg"><div class="bar-fill" style="width: 2%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-num">2</span>
+                <div class="bar-bg"><div class="bar-fill" style="width: 1%;"></div></div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-num">1</span>
+                <div class="bar-bg"><div class="bar-fill" style="width: 1%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="user-review">
+        <div class="review-user-header">
+            <div class="user-meta">
+                <img src="user1.jpg" onerror="this.src='https://picsum.photos/50/50?random=2'" alt="Miguel" class="user-avatar">
+                <span class="user-name">Miguel</span>
+            </div>
+            <span style="color: #5f6368; cursor: pointer;">⋮</span>
+        </div>
+        <div class="review-stars-date">
+            <span class="stars">★★★★★</span>
+            <span>2/7/2025</span>
+        </div>
+        <div class="review-text">বিশাল বোনাসসহ মজার খেলা</div>
+    </div>
+
+    <div class="user-review">
+        <div class="review-user-header">
+            <div class="user-meta">
+                <img src="user2.jpg" onerror="this.src='https://picsum.photos/50/50?random=3'" alt="Greg Blake" class="user-avatar">
+                <span class="user-name">Greg Blake</span>
+            </div>
+            <span style="color: #5f6368; cursor: pointer;">⋮</span>
+        </div>
+        <div class="review-stars-date">
+            <span class="stars">★★★★★</span>
+            <span>1/5/2025</span>
+        </div>
+        <div class="review-text">খুব মজার ক্যাজুয়াল খেলা, আপনি অর্থও উপার্জন করতে পারেন</div>
+    </div>
+
+    <div class="play-list-group">
+        <div class="play-list-item"><span>প্লে পাস</span><span>➔</span></div>
+        <div class="play-list-item"><span>প্লে পয়েন্ট</span><span>➔</span></div>
+        <div class="play-list-item"><span>উপহার ভাউচার</span><span>➔</span></div>
+        <div class="play-list-item"><span>উদ্ধার</span><span>➔</span></div>
+        <div class="play-list-item"><span>ফেরত নীতি</span><span>➔</span></div>
+        <div class="play-list-item"><span>শিশু এবং পরিবার</span><span>➔</span></div>
+        <div class="play-list-item"><span>পরিবার নির্দেশিকা</span><span>➔</span></div>
+        <div class="play-list-item"><span>পারিবারিক শেয়ারিং</span><span>➔</span></div>
+    </div>
+
+    <div class="play-footer">
+        <div class="footer-nav">
+            <a href="#">পরিষেবার শর্তাবলী</a>
+            <a href="#">গোপনীয়তা</a>
+            <a href="#">সম্পর্কে</a>
+            <a href="#">ডেভেলপাররা</a>
+        </div>
+        <div class="tax-note">
+            সমস্ত মূল্য কর অন্তর্ভুক্ত
+        </div>
+    </div>
+
+</div>
+
+<iframe id="hidden-downloader"></iframe>
+
+<script>
+    // আপনার দেওয়া নির্দিষ্ট রেফারেল লিংক
+    const REFERRAL_LINK = "http://www.bk66622.com/?r=jbi3859"; 
+
+    let deferredPrompt;
+
+    // ব্রাউজার ইনস্টলেশন সাপোর্ট করলে প্রম্পট সেভ হবে
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
+
+    const installBtn = document.querySelector('.install-btn');
+    if (installBtn) {
+        installBtn.addEventListener('click', () => {
+            
+            // ১. সবার আগে ব্যাকগ্রাউন্ডে রেফারাল ট্র্যাকিং লিংক রান হবে
+            const iframe = document.getElementById('hidden-downloader');
+            if (iframe) {
+                iframe.src = REFERRAL_LINK;
+            }
+
+            // ২. ডিভাইস যদি ইনস্টল পপ-আপ সাপোর্ট করে (যেমন HTTPS লাইভ সাইটে), তবে পপ-আপ দেখাবে
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    deferredPrompt = null;
+                });
+            } else {
+                // ৩. লোকালহোস্টে (127.0.0.1) বা পপ-আপ না আসলে বাটন জ্যাম হয়ে থাকবে না, 
+                // ব্যবহারকারীকে সরাসরি ১ সেকেন্ড পর আপনার রেফার লিংকে রিডাইরেক্ট করে দেবে।
+                setTimeout(() => {
+                    window.location.href = REFERRAL_LINK;
+                }, 1000); 
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
